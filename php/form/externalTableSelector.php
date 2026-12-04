@@ -29,7 +29,7 @@ function search_external_table($SQL){
 }
 
 function select_external_table_row($SQL){
-	$WHERE[] = "{$_GET['columns'][0]} = {$_GET['value']} ";
+	$WHERE[] = "{$_GET['columns'][0]} = '{$_GET['value']}' ";
 	$prefix_where = add_external_where();
 	if($prefix_where != ''){ $WHERE[] = $prefix_where; }
 	$WHERE = implode(' AND ', $WHERE);

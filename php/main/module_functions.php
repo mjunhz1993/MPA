@@ -131,18 +131,6 @@ function getRows($SQL, $db){
         if($WHERE != ''){ $WHERE .= ' AND '. $module. '.added = '. $user_id; }
         else{ $WHERE = 'WHERE '. $module.'.added = '. $user_id; }
     }
-
-    // CHECK TRASH SYSTEM
-    if(in_array('TRASH', $moduleData['accessories'])){
-        if(!is_array($_GET['filter'])){
-            if($WHERE != ''){ $WHERE .= ' AND '. $module. '.trash = 0'; }
-            else{ $WHERE = 'WHERE '. $module.'.trash = 0'; }
-        }
-        else if(!in_array($module.'.trash', $_GET['filter'])){
-            if($WHERE != ''){ $WHERE .= ' AND '. $module. '.trash = 0'; }
-            else{ $WHERE = 'WHERE '. $module.'.trash = 0'; }
-        }
-    }
     
     // ---------------------- CREATE SQL SELECT STATEMENT
     

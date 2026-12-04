@@ -37,7 +37,7 @@ include($_SERVER['DOCUMENT_ROOT']. '/crm/php/main/module.php');
     }
 
     function check_if_edited_column_editable($SQL, $module, $column){
-        $A = $SQL->query("SELECT * FROM module_columns WHERE column_id = '$column' AND editable = 1 LIMIT 1");
+        $A = $SQL->query("SELECT 1 FROM module_columns WHERE column_id = '$column' AND editable = 1 LIMIT 1");
         if($A->num_rows == 0){ return false; }
         $A = $SQL->query("SELECT addon FROM module_addons WHERE module = '$module' AND addon LIKE 'hide_inputs|%'");
         while($B = $A->fetch_row()){if(in_array($column, explode(',',explode('|', $B[0])[2]))){ return false; }}
@@ -46,8 +46,7 @@ include($_SERVER['DOCUMENT_ROOT']. '/crm/php/main/module.php');
     function get_other_columns_data($SQL, $module, $id){
         $A = $SQL->query("SELECT * FROM $module WHERE ".$module."_id = '$id' LIMIT 1");
         foreach($A->fetch_all(MYSQLI_ASSOC)[0] as $key => $value){ $_POST[$key] = $value; $_POST[$key.'_old'] = $value; }
-        $A = $SQL->query("SELECT column_id, type FROM module_columns WHERE module = '$module'
-        AND type = 'CHECKBOX'");
+        $A = $SQL->query("SELECT column_id, type FROM module_columns WHERE module = '$module' AND type = 'CHECKBOX'");
         while ($B = $A->fetch_row()){
             if($_POST[$B[0]] == '1'){ continue; }
             unset($_POST[$B[0]]);

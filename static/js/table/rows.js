@@ -33,11 +33,6 @@ function tableAddLoadedTools(module, box, id, data, html = ''){
         html += tableAddLoadedToolsMore(module, id, archive);
     }
 
-    if(box.attr('data-filter') == 'trash' && box.attr('data-filtervalue', 1) && box.attr('id') == 'main_table'){
-        html += '<a class="linksvg" onClick="loadJS(\'table/table_trash\', function(){ clickRecoverFromTrash(' + id + ') })"';
-        html += ' data-tooltip="' + slovar('Recover_row') + '">' + getSVG('refresh') + '</a>';
-    }
-
     html += '</td>';
     return html;
 }

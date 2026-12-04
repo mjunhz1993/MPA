@@ -57,7 +57,8 @@ function shop_download_modules($SQL, $modules){
         shop_download_extras($SQL, $sdm['addons'], 'module_addons');
         shop_download_extras($SQL, $sdm['automations'], 'module_automations');
 
-		sql_update($SQL, buildCreateTableQuery($sdm['columns']));
+		$result = sql_update($SQL, buildCreateTableQuery($sdm['columns']));
+
 	}
 
 	$ForeignKeys = array_values(array_filter($allColumns, function ($column) {
@@ -282,7 +283,6 @@ function buildCreateTableQuery(array $columns): string
         implode(",\n    ", $definitions) .
         "\n) ENGINE=InnoDB;";
 }
-
 
 function buildForeignKeyQueries(array $columns): array
 {

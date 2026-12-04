@@ -12,11 +12,6 @@ if(isset($_SESSION['user_id']) && isset($_POST['csrf_token']) && $token == $_POS
         $id_name = $module. '_id';
         $archive = '';
         
-        $TRASH = 0;
-
-        if($_POST['custom_file'] == ''){
-            if(isset($_POST['TRASH'])){ $TRASH = 1; }
-        }
         if(isset($_POST['archive'])){
             date_default_timezone_set("UTC");
             $archive = date('Y', time());
@@ -58,8 +53,6 @@ if(isset($_SESSION['user_id']) && isset($_POST['csrf_token']) && $token == $_POS
         // ADD ACCESSORIES IF SELECTED
         if(!isset($data['error'])){
             $accessories = array();
-
-            if($TRASH == 1){ $A = $SQL->query("ALTER TABLE $module ADD COLUMN trash TINYINT DEFAULT 0"); array_push($accessories, 'TRASH'); }
 
             if(count($accessories) != 0){
                 $accessories = implode('|',$accessories);
