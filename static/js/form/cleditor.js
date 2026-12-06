@@ -25,32 +25,34 @@ function InitializationOfTextAreaInputs(box, lang, callback){
 
 function testTextAreaType(ta) {
     let list = ta.data('list') || '';
-    let type = 'php';
 
     if (list === 'CODE' || list.startsWith('CODE|')) {
-        if (list.includes('|')) {
-            type = list.split('|')[1];
-        }
-
-        return makeTextAreaCodeEditor(ta, type);
+        return makeTextAreaCodeEditor(ta);
     }
 
     return false;
 }
 
-function makeTextAreaCodeEditor(ta, type){
+function makeTextAreaCodeEditor(ta){
 	ta
 	.wrap('<div class="openCodeEditor"></div>')
 	.before('<pre><code></code></pre>')
 	.hide()
 	.parent().click(function(){
+
+		let list = $(this).find('textarea').data('list');
+		let type = 'php';
+		if (list.includes('|')){ type = list.split('|')[1]; }
+
 		loadJS('form/codeEditor', function(){
 			openCodeEditor({
 				type: type,
 				box: ta.parent()
 			})
 		})
+
 	});
+	
 	ta.parent().find('code').text(ta.val());
 	return true;
 }
