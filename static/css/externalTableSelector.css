@@ -17,3 +17,7 @@
 .extTable .toggleBox a:hover{
 	background-color: gainsboro;
 }
+.extTable.bottom_buttons{
+	display: flex;
+	gap: 5px;
+}

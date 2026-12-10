@@ -53,7 +53,9 @@ function popup_external_table(d){
 
     d.popup.find('.popupBox').html(HTML_popup_external_table(d));
     debug_searchable_external_column(d);
+
     d.popup.find('form').on('submit', function(e){ e.preventDefault() })
+    d.popup.find('.buttonRed').click(function(){ click_external_table_clear(d) })
 
     if(valEmpty(d.box)){
         d.popup.fadeIn('fast', function(){ $(this).find('input').first().focus() });
@@ -120,7 +122,12 @@ function HTML_popup_external_table(d){
                 </button>
             </div>
         </div>
-        ${!d.box ? `<span class="button buttonGrey" onclick="removePOPUPbox()">${slovar('Cancel')}</span>` : ''}
+        ${!d.box ? `
+            <div class="extTable bottom_buttons">
+                <span class="button buttonRed">${slovar('Reset')}</span>
+                <span class="button buttonGrey" onclick="removePOPUPbox()">${slovar('Close')}</span>
+            </div>
+        ` : ''}
     </form>
     `
 }
@@ -235,6 +242,14 @@ function click_external_table_row(el, d){
     test_external_table_addons(d);
 }
 
+function click_external_table_clear(d){
+    d.input.el.val('');
+    d.input.placeholder.text(d.input.label);
+
+    removePOPUPbox();
+    test_external_table_addons(d);
+}
+
 function click_external_table_showmore(el, d){
     el.hide();
     let tr = el.closest('.popupBox').find('tbody tr');
@@ -263,7 +278,6 @@ function test_external_table_addons(d){
         !valEmpty(d.input.el.data('parentfilter')) &&
         d.input.el.closest('.formField').data('type') == 'JOIN_ADD'
     ){
-        console.log('ddd');
         clearChildInput(
             d.input.el.closest('form'),
             d.input.el.data('childfilter')
